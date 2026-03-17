@@ -1,0 +1,15 @@
+{
+    "formatRevision": 1,
+    "modules": [
+        {
+            "moduleFiles": [
+                {
+                    "entries": [
+                    ],
+                    "filePath": "C:/Users/boubakri/OneDrive/Desktop/Jeu/Main.qml"
+                }
+            ],
+            "moduleId": "Jeu(appJeu)"
+        }
+    ]
+}

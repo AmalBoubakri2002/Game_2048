@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/qt/qml/Jeu/">
+    <file alias="Main.qml">C:/Users/boubakri/OneDrive/Desktop/Jeu/Main.qml</file>
+  </qresource>
+</RCC>
+
