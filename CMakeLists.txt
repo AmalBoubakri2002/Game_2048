@@ -1,5 +1,4 @@
 cmake_minimum_required(VERSION 3.16)
-
 project(Jeu VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -10,6 +9,20 @@ qt_standard_project_setup(REQUIRES 6.8)
 
 qt_add_executable(appJeu
     main.cpp
+    # ── Étape 1 : Tile ──────────────────────────
+    Tile.h
+    Tile.cpp
+    # ── Étape 1 : Board (à décommenter bientôt) ─
+    Board.h
+    Board.cpp
+    # ── Étape 2 : GameEngine ────────────────────
+    GameEngine.h
+    GameEngine.cpp
+    # ── Étape 4 : Extensions ────────────────────
+    # HistoryManager.h
+    # HistoryManager.cpp
+    # SaveManager.h
+    # SaveManager.cpp
 )
 
 qt_add_qml_module(appJeu
@@ -18,11 +31,7 @@ qt_add_qml_module(appJeu
         Main.qml
 )
 
-# Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
-# If you are developing for iOS or macOS you should consider setting an
-# explicit, fixed bundle identifier manually though.
 set_target_properties(appJeu PROPERTIES
-#    MACOSX_BUNDLE_GUI_IDENTIFIER com.example.appJeu
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
     MACOSX_BUNDLE TRUE

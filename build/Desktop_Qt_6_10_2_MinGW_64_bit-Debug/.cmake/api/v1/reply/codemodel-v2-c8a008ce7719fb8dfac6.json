@@ -7,7 +7,7 @@
 				{
 					"build" : ".",
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-.-Debug-36e8538927e36b459b71.json",
+					"jsonFile" : "directory-.-Debug-27e769078a61302ab378.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.16"
@@ -79,35 +79,35 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "all_qmllint::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-all_qmllint-Debug-8ef46073ca5338b5c299.json",
+					"jsonFile" : "target-all_qmllint-Debug-56108498782f06f3d4a7.json",
 					"name" : "all_qmllint",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 0,
 					"id" : "all_qmllint_json::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-all_qmllint_json-Debug-e784a63f9c7b03a087a0.json",
+					"jsonFile" : "target-all_qmllint_json-Debug-9abd82a5f3f422a3e988.json",
 					"name" : "all_qmllint_json",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 0,
 					"id" : "all_qmllint_module::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-all_qmllint_module-Debug-41549db857940f658e74.json",
+					"jsonFile" : "target-all_qmllint_module-Debug-9fa6208b4b43e9e66a7f.json",
 					"name" : "all_qmllint_module",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 0,
 					"id" : "all_qmltyperegistrations::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-all_qmltyperegistrations-Debug-e0816eb39dc8c0607806.json",
+					"jsonFile" : "target-all_qmltyperegistrations-Debug-ca306808a62a88a93317.json",
 					"name" : "all_qmltyperegistrations",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 0,
 					"id" : "appJeu::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-appJeu-Debug-6a4e323553cdcfb37cfa.json",
+					"jsonFile" : "target-appJeu-Debug-1bc1da781de5682aea4e.json",
 					"name" : "appJeu",
 					"projectIndex" : 0
 				},
@@ -121,21 +121,21 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "appJeu_autogen_timestamp_deps::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-appJeu_autogen_timestamp_deps-Debug-0443e3bc7d5ec5638c6e.json",
+					"jsonFile" : "target-appJeu_autogen_timestamp_deps-Debug-5aff20bfd15af954ea72.json",
 					"name" : "appJeu_autogen_timestamp_deps",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 0,
 					"id" : "appJeu_copy_qml::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-appJeu_copy_qml-Debug-0994bc368c995cce6870.json",
+					"jsonFile" : "target-appJeu_copy_qml-Debug-99b2376f793cebfb1276.json",
 					"name" : "appJeu_copy_qml",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 0,
 					"id" : "appJeu_copy_res::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-appJeu_copy_res-Debug-eafda63a9c3f11699fcf.json",
+					"jsonFile" : "target-appJeu_copy_res-Debug-488d2bc121e9ca664b78.json",
 					"name" : "appJeu_copy_res",
 					"projectIndex" : 0
 				},
@@ -149,28 +149,28 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "appJeu_qmllint::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-appJeu_qmllint-Debug-f4cf0ea34416ccd0d4c5.json",
+					"jsonFile" : "target-appJeu_qmllint-Debug-b96f31b359fb3171e1b7.json",
 					"name" : "appJeu_qmllint",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 0,
 					"id" : "appJeu_qmllint_json::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-appJeu_qmllint_json-Debug-0e25c40581a11d93dad5.json",
+					"jsonFile" : "target-appJeu_qmllint_json-Debug-24630b34a26bbb9ab860.json",
 					"name" : "appJeu_qmllint_json",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 0,
 					"id" : "appJeu_qmllint_module::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-appJeu_qmllint_module-Debug-69273ded0b7e3f16247b.json",
+					"jsonFile" : "target-appJeu_qmllint_module-Debug-245b6aa4415ef1730a27.json",
 					"name" : "appJeu_qmllint_module",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 0,
 					"id" : "appJeu_qmltyperegistration::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-appJeu_qmltyperegistration-Debug-5c60a4b79c0d9642480f.json",
+					"jsonFile" : "target-appJeu_qmltyperegistration-Debug-6b94f19a99791d64d31d.json",
 					"name" : "appJeu_qmltyperegistration",
 					"projectIndex" : 0
 				},
@@ -194,8 +194,8 @@
 	"kind" : "codemodel",
 	"paths" : 
 	{
-		"build" : "C:/Users/boubakri/OneDrive/Desktop/Jeu/build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug",
-		"source" : "C:/Users/boubakri/OneDrive/Desktop/Jeu"
+		"build" : "C:/Users/chmat/Desktop/jeu/build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug",
+		"source" : "C:/Users/chmat/Desktop/jeu"
 	},
 	"version" : 
 	{

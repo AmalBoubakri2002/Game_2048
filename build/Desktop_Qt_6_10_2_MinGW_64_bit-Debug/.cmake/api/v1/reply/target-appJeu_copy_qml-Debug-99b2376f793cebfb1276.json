@@ -22,7 +22,7 @@
 			{
 				"command" : 3,
 				"file" : 1,
-				"line" : 15,
+				"line" : 28,
 				"parent" : 0
 			},
 			{
@@ -34,7 +34,7 @@
 			{
 				"command" : 1,
 				"file" : 0,
-				"line" : 976,
+				"line" : 970,
 				"parent" : 2
 			},
 			{
@@ -49,8 +49,8 @@
 	{
 		"name" : "QtInternalTargets"
 	},
-	"id" : "appJeu_copy_res::@6890427a1f51a3e7e1df",
-	"name" : "appJeu_copy_res",
+	"id" : "appJeu_copy_qml::@6890427a1f51a3e7e1df",
+	"name" : "appJeu_copy_qml",
 	"paths" : 
 	{
 		"build" : ".",
@@ -79,19 +79,19 @@
 		{
 			"backtrace" : 4,
 			"isGenerated" : true,
-			"path" : "build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug/CMakeFiles/appJeu_copy_res",
+			"path" : "build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug/CMakeFiles/appJeu_copy_qml",
 			"sourceGroupIndex" : 0
 		},
 		{
 			"backtrace" : 0,
 			"isGenerated" : true,
-			"path" : "build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug/CMakeFiles/appJeu_copy_res.rule",
+			"path" : "build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug/CMakeFiles/appJeu_copy_qml.rule",
 			"sourceGroupIndex" : 1
 		},
 		{
 			"backtrace" : 0,
 			"isGenerated" : true,
-			"path" : "build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug/.qt/appJeu_res.txt.rule",
+			"path" : "build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug/.qt/appJeu_qml.txt.rule",
 			"sourceGroupIndex" : 1
 		}
 	],
