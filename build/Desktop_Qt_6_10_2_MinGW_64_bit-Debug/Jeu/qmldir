@@ -1,6 +1,0 @@
-module Jeu
-typeinfo appJeu.qmltypes
-prefer :/qt/qml/Jeu/
-Main 254.0 Main.qml
-depends QtQuick
-
