@@ -107,7 +107,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "appJeu::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-appJeu-Debug-1bc1da781de5682aea4e.json",
+					"jsonFile" : "target-appJeu-Debug-b9631d7316395289e97d.json",
 					"name" : "appJeu",
 					"projectIndex" : 0
 				},
@@ -121,7 +121,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "appJeu_autogen_timestamp_deps::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-appJeu_autogen_timestamp_deps-Debug-5aff20bfd15af954ea72.json",
+					"jsonFile" : "target-appJeu_autogen_timestamp_deps-Debug-986f3ee4a6a30af8940a.json",
 					"name" : "appJeu_autogen_timestamp_deps",
 					"projectIndex" : 0
 				},
@@ -194,8 +194,8 @@
 	"kind" : "codemodel",
 	"paths" : 
 	{
-		"build" : "C:/Users/chmat/Desktop/jeu/build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug",
-		"source" : "C:/Users/chmat/Desktop/jeu"
+		"build" : "C:/Users/boubakri/OneDrive/Desktop/Jeu/build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug",
+		"source" : "C:/Users/boubakri/OneDrive/Desktop/Jeu"
 	},
 	"version" : 
 	{

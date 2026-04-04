@@ -8,7 +8,7 @@
                         {
                             "codegenResult": 0,
                             "column": 12,
-                            "durationMicroseconds": 0,
+                            "durationMicroseconds": 2000,
                             "functionName": "flags",
                             "line": 13,
                             "message": ""
@@ -16,7 +16,7 @@
                         {
                             "codegenResult": 0,
                             "column": 31,
-                            "durationMicroseconds": 0,
+                            "durationMicroseconds": 3000,
                             "functionName": "onActiveFocusItemChanged",
                             "line": 183,
                             "message": ""
@@ -272,7 +272,7 @@
                         {
                             "codegenResult": 2,
                             "column": 13,
-                            "durationMicroseconds": 1000,
+                            "durationMicroseconds": 2000,
                             "functionName": "refresh",
                             "line": 125,
                             "message": "Cannot access value for name gameEngine"
@@ -416,7 +416,7 @@
                         {
                             "codegenResult": 0,
                             "column": 123,
-                            "durationMicroseconds": 0,
+                            "durationMicroseconds": 2000,
                             "functionName": "horizontalCenter",
                             "line": 158,
                             "message": ""
@@ -424,7 +424,7 @@
                         {
                             "codegenResult": 2,
                             "column": 30,
-                            "durationMicroseconds": 0,
+                            "durationMicroseconds": 1000,
                             "functionName": "text",
                             "line": 159,
                             "message": "Cannot access value for name gameEngine"
@@ -470,7 +470,7 @@
                             "message": ""
                         }
                     ],
-                    "filePath": "C:/Users/chmat/Desktop/jeu/Main.qml"
+                    "filePath": "C:/Users/boubakri/OneDrive/Desktop/Jeu/Main.qml"
                 }
             ],
             "moduleId": "Jeu(appJeu)"

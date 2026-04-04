@@ -55,7 +55,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "c:/Users/chmat/Desktop/jeu/build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug"
+			"value" : "c:/Users/boubakri/OneDrive/Desktop/Jeu/build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug"
 		},
 		{
 			"name" : "CMAKE_CACHE_MAJOR_VERSION",
@@ -479,7 +479,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "C:/Users/chmat/Desktop/jeu/build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug/CMakeFiles/pkgRedirects"
+			"value" : "C:/Users/boubakri/OneDrive/Desktop/Jeu/build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug/CMakeFiles/pkgRedirects"
 		},
 		{
 			"name" : "CMAKE_GENERATOR",
@@ -563,7 +563,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "C:/Users/chmat/Desktop/jeu"
+			"value" : "C:/Users/boubakri/OneDrive/Desktop/Jeu"
 		},
 		{
 			"name" : "CMAKE_INSTALL_BINDIR",
@@ -1063,7 +1063,7 @@
 				}
 			],
 			"type" : "FILEPATH",
-			"value" : "C:/Users/chmat/Desktop/jeu/build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug/.qtc/package-manager/auto-setup.cmake"
+			"value" : "C:/Users/boubakri/OneDrive/Desktop/Jeu/build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug/.qtc/package-manager/auto-setup.cmake"
 		},
 		{
 			"name" : "CMAKE_PROJECT_NAME",
@@ -1551,7 +1551,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "C:/Users/chmat/Desktop/jeu/build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug"
+			"value" : "C:/Users/boubakri/OneDrive/Desktop/Jeu/build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug"
 		},
 		{
 			"name" : "Jeu_IS_TOP_LEVEL",
@@ -1575,7 +1575,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "C:/Users/chmat/Desktop/jeu"
+			"value" : "C:/Users/boubakri/OneDrive/Desktop/Jeu"
 		},
 		{
 			"name" : "QT_ADDITIONAL_HOST_PACKAGES_PREFIX_PATH",
@@ -6483,7 +6483,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "C:/Users/chmat/Desktop/jeu/build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug/.qt/bin/qt_setup_tool_path.bat"
+			"value" : "C:/Users/boubakri/OneDrive/Desktop/Jeu/build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug/.qt/bin/qt_setup_tool_path.bat"
 		},
 		{
 			"name" : "Qt6Concurrent_DIR",

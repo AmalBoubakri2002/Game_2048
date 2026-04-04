@@ -27,13 +27,13 @@
 			"qt6_add_qml_module",
 			"qt_add_qml_module",
 			"add_dependencies",
+			"_qt_internal_qml_copy_files_to_build_dir",
+			"_qt_internal_write_deferred_qmlls_build_ini_file",
 			"_qt_internal_scan_qml_imports",
 			"_qt_internal_generate_deploy_qml_imports_script",
 			"cmake_language",
 			"_qt_internal_finalize_executable",
 			"qt6_finalize_target",
-			"_qt_internal_qml_copy_files_to_build_dir",
-			"_qt_internal_write_deferred_qmlls_build_ini_file",
 			"target_include_directories",
 			"_qt_internal_qml_type_registration",
 			"target_sources",
@@ -69,8 +69,8 @@
 			"C:/Qt/6.10.2/mingw_64/lib/cmake/Qt6Network/Qt6NetworkTargets.cmake",
 			"C:/Qt/6.10.2/mingw_64/lib/cmake/Qt6Network/Qt6NetworkConfig.cmake",
 			"C:/Qt/6.10.2/mingw_64/lib/cmake/Qt6Qml/Qt6QmlDependencies.cmake",
-			"C:/Qt/6.10.2/mingw_64/lib/cmake/Qt6Core/Qt6CoreMacros.cmake:848:EVAL",
-			"C:/Qt/6.10.2/mingw_64/lib/cmake/Qt6Qml/Qt6QmlMacros.cmake:1099:EVAL"
+			"C:/Qt/6.10.2/mingw_64/lib/cmake/Qt6Qml/Qt6QmlMacros.cmake:1099:EVAL",
+			"C:/Qt/6.10.2/mingw_64/lib/cmake/Qt6Core/Qt6CoreMacros.cmake:848:EVAL"
 		],
 		"nodes" : 
 		[
@@ -408,48 +408,7 @@
 				"parent" : 59
 			},
 			{
-				"file" : 1,
-				"line" : -1,
-				"parent" : 0
-			},
-			{
-				"command" : 18,
-				"file" : 21,
-				"line" : 1,
-				"parent" : 61
-			},
-			{
-				"command" : 17,
-				"file" : 0,
-				"line" : 879,
-				"parent" : 62
-			},
-			{
-				"command" : 16,
-				"file" : 0,
-				"line" : 801,
-				"parent" : 63
-			},
-			{
-				"command" : 15,
-				"file" : 0,
-				"line" : 801,
-				"parent" : 64
-			},
-			{
 				"command" : 14,
-				"file" : 10,
-				"line" : 4777,
-				"parent" : 65
-			},
-			{
-				"command" : 13,
-				"file" : 10,
-				"line" : 4552,
-				"parent" : 66
-			},
-			{
-				"command" : 19,
 				"file" : 10,
 				"line" : 970,
 				"parent" : 24
@@ -458,10 +417,10 @@
 				"command" : 13,
 				"file" : 10,
 				"line" : 3083,
-				"parent" : 68
+				"parent" : 61
 			},
 			{
-				"command" : 19,
+				"command" : 14,
 				"file" : 10,
 				"line" : 976,
 				"parent" : 24
@@ -470,18 +429,59 @@
 				"command" : 13,
 				"file" : 10,
 				"line" : 3083,
-				"parent" : 70
+				"parent" : 63
 			},
 			{
-				"command" : 20,
-				"file" : 22,
+				"file" : 1,
+				"line" : -1,
+				"parent" : 0
+			},
+			{
+				"command" : 15,
+				"file" : 21,
 				"line" : 1,
-				"parent" : 61
+				"parent" : 65
 			},
 			{
 				"command" : 13,
 				"file" : 10,
 				"line" : 1387,
+				"parent" : 66
+			},
+			{
+				"command" : 20,
+				"file" : 22,
+				"line" : 1,
+				"parent" : 65
+			},
+			{
+				"command" : 19,
+				"file" : 0,
+				"line" : 879,
+				"parent" : 68
+			},
+			{
+				"command" : 18,
+				"file" : 0,
+				"line" : 801,
+				"parent" : 69
+			},
+			{
+				"command" : 17,
+				"file" : 0,
+				"line" : 801,
+				"parent" : 70
+			},
+			{
+				"command" : 16,
+				"file" : 10,
+				"line" : 4777,
+				"parent" : 71
+			},
+			{
+				"command" : 13,
+				"file" : 10,
+				"line" : 4552,
 				"parent" : 72
 			},
 			{
@@ -608,7 +608,7 @@
 				"command" : 31,
 				"file" : 0,
 				"line" : 873,
-				"parent" : 62
+				"parent" : 68
 			},
 			{
 				"command" : 23,
@@ -694,11 +694,11 @@
 			[
 				{
 					"backtrace" : 0,
-					"path" : "C:/Users/chmat/Desktop/jeu/build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug/appJeu_autogen/include"
+					"path" : "C:/Users/boubakri/OneDrive/Desktop/Jeu/build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug/appJeu_autogen/include"
 				},
 				{
 					"backtrace" : 75,
-					"path" : "C:/Users/chmat/Desktop/jeu"
+					"path" : "C:/Users/boubakri/OneDrive/Desktop/Jeu"
 				},
 				{
 					"backtrace" : 76,
@@ -838,11 +838,11 @@
 			[
 				{
 					"backtrace" : 0,
-					"path" : "C:/Users/chmat/Desktop/jeu/build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug/appJeu_autogen/include"
+					"path" : "C:/Users/boubakri/OneDrive/Desktop/Jeu/build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug/appJeu_autogen/include"
 				},
 				{
 					"backtrace" : 75,
-					"path" : "C:/Users/chmat/Desktop/jeu"
+					"path" : "C:/Users/boubakri/OneDrive/Desktop/Jeu"
 				},
 				{
 					"backtrace" : 76,
@@ -900,27 +900,27 @@
 	"dependencies" : 
 	[
 		{
-			"backtrace" : 67,
-			"id" : "appJeu_qmlimportscan::@6890427a1f51a3e7e1df"
-		},
-		{
-			"backtrace" : 69,
+			"backtrace" : 62,
 			"id" : "appJeu_copy_qml::@6890427a1f51a3e7e1df"
 		},
 		{
-			"backtrace" : 71,
+			"id" : "appJeu_autogen_timestamp_deps::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 64,
 			"id" : "appJeu_copy_res::@6890427a1f51a3e7e1df"
 		},
 		{
-			"backtrace" : 73,
+			"backtrace" : 67,
 			"id" : "generate_qmlls_build_ini_file::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 73,
+			"id" : "appJeu_qmlimportscan::@6890427a1f51a3e7e1df"
 		},
 		{
 			"backtrace" : 0,
 			"id" : "appJeu_autogen::@6890427a1f51a3e7e1df"
-		},
-		{
-			"id" : "appJeu_autogen_timestamp_deps::@6890427a1f51a3e7e1df"
 		}
 	],
 	"id" : "appJeu::@6890427a1f51a3e7e1df",
