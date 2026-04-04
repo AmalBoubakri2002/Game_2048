@@ -1,30 +1,27 @@
 #include "HistoryManager.h"
 
-// ============================================================
-// HistoryManager.cpp — Implémentation de l'historique
-// ============================================================
 
 void HistoryManager::save(const Board& board)
 {
-    // On sauvegarde une copie du board avant le coup
+
     m_undoStack.push(board);
-    // Un nouveau coup invalide le futur : on vide le redo
+
     m_redoStack.clear();
 }
 
 Board HistoryManager::undo(const Board& current)
 {
-    // On pousse l'état actuel dans le redo pour pouvoir revenir
+
     m_redoStack.push(current);
-    // On retourne l'état précédent
+
     return m_undoStack.pop();
 }
 
 Board HistoryManager::redo(const Board& current)
 {
-    // On pousse l'état actuel dans le undo
+
     m_undoStack.push(current);
-    // On retourne l'état suivant
+
     return m_redoStack.pop();
 }
 

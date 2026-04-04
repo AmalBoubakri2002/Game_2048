@@ -14,34 +14,32 @@ Window {
 
     flags: Qt.Window | Qt.WindowStaysOnTopHint
 
-    // ── Préférences visuelles (police + thème) ───────────────
     property string currentFont:  "Arial"
-    property int    currentTheme: 0   // 0=classique 1=ocean 2=forêt 3=nuit
+    property int    currentTheme: 0
 
-    // Thèmes de couleurs : [fond grille, tuile vide, couleurs val 2..2048+]
+
     property var themes: [
-        // 0 — Classique (original 2048)
+
         { name: "Classique", bg: "#bbada0", empty: "#cdc1b4",
           colors: ["#eee4da","#ede0c8","#f2b179","#f59563","#f67c5f",
                    "#f65e3b","#edcf72","#edcc61","#edc850","#edc53f","#edc22e","#3c3a32"] },
-        // 1 — Océan
+
         { name: "Océan", bg: "#2c6e8a", empty: "#3a8ab0",
           colors: ["#cce8f4","#99d1ea","#66bbdf","#33a4d5","#1a8fc0",
                    "#1278a3","#0a6187","#084e6e","#063c55","#042c3e","#021c27","#010e14"] },
-        // 2 — Forêt
+
         { name: "Forêt", bg: "#5a7a52", empty: "#6e9464",
           colors: ["#d4e8c2","#b8d99e","#9bc97a","#7fba56","#63aa32",
                    "#4e9028","#3c7520","#2c5a18","#1e4010","#122808","#091404","#040a02"] },
-        // 3 — Nuit
+
         { name: "Nuit", bg: "#2d2d3f", empty: "#3a3a52",
           colors: ["#4a4a6a","#5a5a82","#7070a0","#8888c0","#a0a0e0",
                    "#b8b8ff","#c8a0ff","#d880ff","#e860ff","#f040ff","#ff20e0","#ff00c0"] }
     ]
 
-    // Polices disponibles
+
     property var fonts: ["Arial", "Georgia", "Courier New", "Verdana", "Impact"]
 
-    // ── Connexions C++ ───────────────────────────────────────
     Connections {
         target: gameEngine
         function onBoardUpdated()    { gridView.refresh() }
@@ -50,9 +48,6 @@ Window {
         function onWonChanged()      { if (gameEngine.won) winOverlay.visible = true }
     }
 
-    // ════════════════════════════════════════════════════════
-    // TITRE + SCORES
-    // ════════════════════════════════════════════════════════
     RowLayout {
         id: topRow
         anchors { top: parent.top; left: parent.left; right: parent.right }
@@ -95,16 +90,13 @@ Window {
         }
     }
 
-    // ════════════════════════════════════════════════════════
-    // STATISTIQUES : coups + chrono
-    // ════════════════════════════════════════════════════════
     RowLayout {
         id: statsRow
         anchors { top: topRow.bottom; left: parent.left; right: parent.right }
         anchors.leftMargin: 18; anchors.rightMargin: 18; anchors.topMargin: 6
         spacing: 12
 
-        // Coups joués
+
         Row {
             spacing: 5
             Text { text: "🎯"; font.pixelSize: 14 }
@@ -114,7 +106,7 @@ Window {
             }
         }
 
-        // Chronomètre
+
         Row {
             spacing: 5
             Text { text: "⏱"; font.pixelSize: 14 }
@@ -127,7 +119,7 @@ Window {
 
         Item { Layout.fillWidth: true }
 
-        // Raccourcis clavier (info)
+
         Text {
             text: "Ctrl+Z undo  •  Ctrl+Y redo"
             font.pixelSize: 10; color: "#bbada0"
@@ -135,9 +127,6 @@ Window {
         }
     }
 
-    // ════════════════════════════════════════════════════════
-    // BOUTONS LIGNE 1 : Nouvelle partie | Sauver | Charger
-    // ════════════════════════════════════════════════════════
     RowLayout {
         id: btnRow1
         anchors { top: statsRow.bottom; left: parent.left; right: parent.right }
@@ -188,9 +177,6 @@ Window {
         }
     }
 
-    // ════════════════════════════════════════════════════════
-    // BOUTONS LIGNE 2 : Undo | Redo | taille
-    // ════════════════════════════════════════════════════════
     RowLayout {
         id: btnRow2
         anchors { top: btnRow1.bottom; left: parent.left; right: parent.right }
@@ -246,16 +232,12 @@ Window {
         }
     }
 
-    // ════════════════════════════════════════════════════════
-    // BOUTONS LIGNE 3 : Police | Thème couleurs
-    // ════════════════════════════════════════════════════════
     RowLayout {
         id: btnRow3
         anchors { top: btnRow2.bottom; left: parent.left; right: parent.right }
         anchors.leftMargin: 18; anchors.rightMargin: 18; anchors.topMargin: 8
         spacing: 8
 
-        // ── Sélecteur de police ──────────────────────────────
         Text { text: "Police :"; font.pixelSize: 12; font.bold: true; color: "#776e65"; Layout.alignment: Qt.AlignVCenter }
 
         Repeater {
@@ -286,7 +268,6 @@ Window {
         anchors.leftMargin: 18; anchors.rightMargin: 18; anchors.topMargin: 6
         spacing: 8
 
-        // ── Sélecteur de thème ───────────────────────────────
         Text { text: "Thème :"; font.pixelSize: 12; font.bold: true; color: "#776e65"; Layout.alignment: Qt.AlignVCenter }
 
         Repeater {
@@ -298,7 +279,7 @@ Window {
 
                 Row {
                     anchors.centerIn: parent; spacing: 4
-                    // Aperçu couleur du thème
+
                     Rectangle {
                         width: 12; height: 12; radius: 3
                         color: root.themes[index].colors[2]  // couleur du 8
@@ -321,9 +302,6 @@ Window {
         Item { Layout.fillWidth: true }
     }
 
-    // ════════════════════════════════════════════════════════
-    // GRILLE DE JEU
-    // ════════════════════════════════════════════════════════
     Rectangle {
         id: gridContainer
         anchors { top: btnRow4.bottom; left: parent.left; right: parent.right; bottom: parent.bottom }
@@ -390,7 +368,6 @@ Window {
             Component.onCompleted: refresh()
         }
 
-        // ── Swipe tactile ────────────────────────────────────
         MouseArea {
             anchors.fill: parent; z: -1
             property real startX: 0; property real startY: 0
@@ -405,7 +382,6 @@ Window {
             }
         }
 
-        // ── Overlay Game Over ─────────────────────────────────
         Rectangle {
             id: gameOverlay
             anchors.fill: parent; color: "#CC776e65"; radius: 8; visible: false
@@ -428,7 +404,6 @@ Window {
             }
         }
 
-        // ── Overlay Victoire ──────────────────────────────────
         Rectangle {
             id: winOverlay
             anchors.fill: parent; color: "#CC8f7a66"; radius: 8; visible: false
@@ -459,7 +434,6 @@ Window {
         }
     }
 
-    // ── Gestion clavier ──────────────────────────────────────
     Item {
         id: keyHandler; anchors.fill: parent; focus: true
         Keys.onPressed: function(event) {
@@ -481,7 +455,6 @@ Window {
 
     onActiveFocusItemChanged: { if (activeFocusItem !== keyHandler) keyHandler.forceActiveFocus() }
 
-    // ── Couleur d'une tuile selon thème actif ────────────────
     function tileColor(val) {
         var palette = root.themes[root.currentTheme].colors
         switch(val) {

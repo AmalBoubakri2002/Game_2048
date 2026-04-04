@@ -2,10 +2,6 @@
 #include <QRandomGenerator>
 #include <algorithm>
 
-// ============================================================
-// Board.cpp — Implémentation du damier
-// ============================================================
-
 Board::Board(int size)
     : m_size(size), m_score(0)
 {
@@ -25,20 +21,14 @@ Board::Board(const Board& other)
 
 Board::~Board() {}
 
-// ── Logique de fusion d'une ligne ───────────────────────────
-// Compacte les valeurs non-nulles vers la gauche,
-// fusionne les paires identiques adjacentes, puis
-// complète avec des zéros.
 bool Board::mergeLine(QVector<int>& line)
 {
     QVector<int> original = line;
 
-    // Étape 1 : compacter (retirer les zéros)
     QVector<int> compacted;
     for (int val : line)
         if (val != 0) compacted.append(val);
 
-    // Étape 2 : fusionner les paires
     for (int i = 0; i < compacted.size() - 1; i++) {
         if (compacted[i] == compacted[i + 1]) {
             compacted[i] *= 2;
@@ -47,13 +37,11 @@ bool Board::mergeLine(QVector<int>& line)
         }
     }
 
-    // Étape 3 : rembourrer avec des zéros
     while (compacted.size() < m_size) compacted.append(0);
     line = compacted;
     return line != original;
 }
 
-// ── Déplacements ────────────────────────────────────────────
 void Board::moveLeft()
 {
     for (int r = 0; r < m_size; r++)
@@ -91,7 +79,6 @@ void Board::moveDown()
     }
 }
 
-// ── Apparition d'une nouvelle tuile ─────────────────────────
 void Board::spawnTile()
 {
     if (isFull()) return;
@@ -105,16 +92,13 @@ void Board::spawnTile()
     m_grid[row][col] = (QRandomGenerator::global()->bounded(10) < 9) ? 2 : 4;
 }
 
-// ── Accesseurs ──────────────────────────────────────────────
 int  Board::getValue(int row, int col) const { return m_grid[row][col]; }
 int  Board::getScore() const { return m_score; }
 int  Board::getSize()  const { return m_size;  }
 
-// ── Mutateurs (pour SaveManager) ────────────────────────────
 void Board::setValue(int row, int col, int value) { m_grid[row][col] = value; }
 void Board::setScore(int score)                   { m_score = score; }
 
-// ── Tests d'état ────────────────────────────────────────────
 bool Board::isFull() const {
     for (int r = 0; r < m_size; r++)
         for (int c = 0; c < m_size; c++)
@@ -139,8 +123,6 @@ bool Board::hasWon() const {
     return false;
 }
 
-// ── Reset ────────────────────────────────────────────────────
-// Vide le damier, remet le score à 0, puis spawne 2 tuiles.
 void Board::reset() {
     m_score = 0;
     for (int r = 0; r < m_size; r++)

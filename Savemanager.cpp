@@ -4,10 +4,6 @@
 #include <QJsonObject>
 #include <QJsonArray>
 
-// ============================================================
-// SaveManager.cpp — Implémentation de la sauvegarde JSON
-// ============================================================
-
 bool SaveManager::save(const Board& board, const QString& path)
 {
     QJsonObject obj;
@@ -43,8 +39,6 @@ bool SaveManager::load(Board& board, const QString& path)
 
     if (grid.size() != size * size) return false;
 
-    // Board(size) spawne 2 tuiles dans le constructeur,
-    // reset() en fait autant — on écrase tout ensuite avec setValue
     Board loaded(size);
     loaded.reset();
 

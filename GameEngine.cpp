@@ -1,21 +1,16 @@
 #include "GameEngine.h"
 #include "SaveManager.h"
 
-// ============================================================
-// GameEngine.cpp — Implémentation du moteur de jeu
-// ============================================================
 
 GameEngine::GameEngine(QObject* parent)
     : QObject(parent), m_board(4), m_best(0),
     m_moveCount(0), m_pausedMs(0)
 {
-    // Le timer tick chaque seconde pour mettre à jour l'affichage
     connect(&m_clockTimer, &QTimer::timeout, this, &GameEngine::statsChanged);
     m_clockTimer.setInterval(1000);
     startClock();
 }
 
-// ── Déplacement principal ────────────────────────────────────
 void GameEngine::move(const QString& direction)
 {
     if (!m_board.canMove()) return;
@@ -46,7 +41,6 @@ void GameEngine::move(const QString& direction)
     checkState();
 }
 
-// ── Nouvelle partie ──────────────────────────────────────────
 void GameEngine::newGame()
 {
     m_board.reset();
@@ -61,7 +55,6 @@ void GameEngine::newGame()
     emit statsChanged();
 }
 
-// ── Undo ────────────────────────────────────────────────────
 void GameEngine::undo()
 {
     if (!m_history.canUndo()) return;
@@ -75,7 +68,6 @@ void GameEngine::undo()
     emit statsChanged();
 }
 
-// ── Redo ────────────────────────────────────────────────────
 void GameEngine::redo()
 {
     if (!m_history.canRedo()) return;
@@ -88,14 +80,12 @@ void GameEngine::redo()
     checkState();
 }
 
-// ── Sauvegarde ──────────────────────────────────────────────
 void GameEngine::saveGame()
 {
     SaveManager::save(m_board);
     emit saveStateChanged();
 }
 
-// ── Chargement ──────────────────────────────────────────────
 void GameEngine::loadGame()
 {
     if (!SaveManager::hasSave()) return;
@@ -114,7 +104,6 @@ void GameEngine::loadGame()
     }
 }
 
-// ── Grille pour QML ─────────────────────────────────────────
 QVariantList GameEngine::getGrid()
 {
     QVariantList list;
@@ -125,7 +114,6 @@ QVariantList GameEngine::getGrid()
     return list;
 }
 
-// ── Changement de taille ─────────────────────────────────────
 void GameEngine::setBoardSize(int size)
 {
     if (size == m_board.getSize() || size < 4 || size > 8) return;
@@ -142,7 +130,6 @@ void GameEngine::setBoardSize(int size)
     emit statsChanged();
 }
 
-// ── Accesseurs ──────────────────────────────────────────────
 int  GameEngine::score()     const { return m_board.getScore(); }
 int  GameEngine::best()      const { return m_best; }
 bool GameEngine::gameOver()  const { return !m_board.canMove(); }
@@ -155,7 +142,7 @@ int  GameEngine::moveCount() const { return m_moveCount; }
 
 QString GameEngine::elapsedTime() const
 {
-    // Calcule le temps total = temps pausé + temps actif
+
     qint64 totalMs = m_pausedMs;
     if (m_elapsedTimer.isValid())
         totalMs += m_elapsedTimer.elapsed();
@@ -164,13 +151,11 @@ QString GameEngine::elapsedTime() const
     int minutes  = totalSec / 60;
     int seconds  = totalSec % 60;
 
-    // Format mm:ss avec zéro devant si nécessaire
     return QString("%1:%2")
         .arg(minutes, 2, 10, QChar('0'))
         .arg(seconds, 2, 10, QChar('0'));
 }
 
-// ── Horloge ─────────────────────────────────────────────────
 void GameEngine::startClock()
 {
     m_elapsedTimer.start();
@@ -193,11 +178,10 @@ void GameEngine::resetStats()
     m_clockTimer.stop();
 }
 
-// ── État ────────────────────────────────────────────────────
 void GameEngine::checkState()
 {
     if (!m_board.canMove()) {
-        stopClock();   // on arrête le chrono quand la partie est finie
+        stopClock();
         emit gameOverChanged();
     }
     if (m_board.hasWon()) {
