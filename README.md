@@ -1,33 +1,33 @@
-##  Description
+# 🎮 Jeu 2048 — Qt / QML / C++
 
-Réplique complète du jeu [2048](https://play2048.co/) développée en **C++ avec Qt 6 et QML**.  
+Réplique complète du jeu [2048](https://play2048.co/) développée en **C++17 avec Qt 6 et QML**.  
 Le joueur combine des tuiles numérotées sur un damier pour atteindre la tuile **2048**.
 
 ---
 
-## 🚀 Fonctionnalités implémentées
+## Fonctionnalités implémentées
 
 ### Jeu de base
-- Damier 4×4 avec déplacements par les **4 flèches directionnelles**
+- Damier **4×4** (extensible 5×5, 6×6) avec déplacements par les **4 flèches directionnelles**
 - **Fusion** des tuiles de même valeur (2+2=4, 4+4=8, …)
-- Apparition d'une nouvelle tuile (valeur 2 à 90%, valeur 4 à 10%) après chaque coup
+- Apparition d'une nouvelle tuile (**2** à 90 %, **4** à 10 %) uniquement si la grille a changé
 - Détection automatique de **Game Over** (grille pleine sans fusion possible)
 - Détection de **victoire** (atteindre 2048)
 - **Score** courant et **meilleur score** de la session
 
-### Extension — Historique (Undo / Redo)
+### Historique — Undo / Redo
 - **Annulation illimitée** des coups (`↩ Undo` ou `Ctrl+Z`)
 - **Rejeu** des coups annulés (`↪ Redo` ou `Ctrl+Y`)
 - Tout nouveau coup après un undo efface le futur (comportement standard)
 - Le score est synchronisé avec l'état de la grille à chaque undo/redo
 
-### Extension — Sauvegarde sur disque
+### Sauvegarde sur disque
 - **Sauvegarde** de la partie en cours au format JSON (`💾 Sauver`)
 - **Chargement** d'une partie sauvegardée (`📂 Charger`)
 - Le fichier `save.json` contient la grille, le score et la taille du damier
 - Le bouton Charger est désactivé visuellement si aucune sauvegarde n'existe
 
-### Personnalisation
+### Personnalisation (panneau ⚙️)
 | Option | Valeurs disponibles |
 |--------|-------------------|
 | **Taille du damier** | 4×4, 5×5, 6×6 |
@@ -37,52 +37,53 @@ Le joueur combine des tuiles numérotées sur un damier pour atteindre la tuile 
 ### Statistiques en temps réel
 - **Compteur de coups** joués dans la partie en cours
 - **Chronomètre** affiché en `mm:ss`, s'arrête automatiquement en fin de partie
-- Les stats sont affichées dans l'overlay Game Over / Victoire
+- Les stats sont affichées sous la grille et dans les overlays Game Over / Victoire
 
-### UX & Accessibilité
-- **Swipe tactile** dans la grille (glissé souris ≥ 30 px)
-- **Raccourcis clavier** affichés dans l'interface
+### UX
+- **Swipe souris** dans la grille (glissé ≥ 30 px)
+- **Raccourcis clavier** `Ctrl+Z` / `Ctrl+Y` affichés dans l'interface
 - Boutons avec effet **hover** animé
-- Animations d'**apparition** des tuiles (pop élastique)
-- Transitions de **couleur** douces entre les thèmes
 - Animation du **score** qui grossit à chaque point gagné
+- Panneau paramètres **overlay** qui se ferme en cliquant en dehors
 
 ---
 
-##  Architecture du projet
+## Architecture du projet
 
 ```
 Jeu/
-├── main.cpp              — Point d'entrée, enregistrement GameEngine dans QML
-├── Main.qml              — Interface graphique (QML)
+├── main.cpp                — Point d'entrée, exposition de GameEngine à QML
+├── Main.qml                — Interface graphique (QML)
 │
-├── Tile.h / Tile.cpp     — Classe représentant une tuile (valeur, position)
-├── Board.h / Board.cpp   — Damier : logique de déplacement, fusion, spawn
-├── GameEngine.h/.cpp     — Moteur exposé à QML via Q_PROPERTY / Q_INVOKABLE
+├── Tile.h / Tile.cpp       — Classe représentant une tuile (valeur, position)
+├── Board.h / Board.cpp     — Damier : logique de déplacement, fusion, spawn
+├── GameEngine.h / .cpp     — Moteur exposé à QML via Q_PROPERTY / Q_INVOKABLE
 │
-├── HistoryManager.h/.cpp — Gestion undo/redo par double pile (QStack<Board>)
-├── SaveManager.h/.cpp    — Sauvegarde/chargement JSON (QJsonDocument)
+├── HistoryManager.h / .cpp — Gestion undo/redo par double pile (QStack<Board>)
+├── SaveManager.h / .cpp    — Sauvegarde/chargement JSON (QJsonDocument)
 │
-└── CMakeLists.txt        — Configuration CMake (Qt6 Quick + Core)
+└── CMakeLists.txt          — Configuration CMake (Qt6 Quick + Core)
 ```
 
-### Diagramme de classes simplifié
+### Diagramme de classes
 
 ```
 QObject
-  └── GameEngine ──── Board          (composition)
-                  └── HistoryManager (composition)
-                          └── QStack<Board>
+  └── GameEngine ──── Board           (composition)
+                  ├── HistoryManager  (composition)
+                  │       └── QStack<Board>  (undo + redo)
+                  ├── QElapsedTimer   (chronomètre)
+                  └── QTimer          (tick toutes les secondes)
 
-Board ──── QVector<QVector<int>>    (grille)
+Board ──── QVector<QVector<int>>      (grille N×N)
 
-SaveManager  (classe utilitaire, méthodes statiques)
-Tile         (classe simple, indépendante)
+SaveManager   (méthodes statiques : save / load / hasSave)
+Tile          (classe simple, indépendante)
 ```
 
 ---
 
-##  Compilation et lancement
+## Compilation et lancement
 
 ### Prérequis
 - **Qt 6.8+** avec les modules `Quick` et `Core`
@@ -98,8 +99,8 @@ Tile         (classe simple, indépendante)
 ```bash
 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
-./build/appJeu          # Linux/macOS
-build\appJeu.exe        # Windows
+./build/appJeu        # Linux / macOS
+build\appJeu.exe      # Windows
 ```
 
 ---
@@ -108,33 +109,17 @@ build\appJeu.exe        # Windows
 
 | Action | Clavier | Souris |
 |--------|---------|--------|
-| Déplacer | ←↑↓→ | Glisser dans la grille |
-| Annuler | `Ctrl+Z` | Bouton ↩ Undo |
-| Rejouer | `Ctrl+Y` | Bouton ↪ Redo |
-| Nouvelle partie | — | Bouton "Nouvelle partie" |
+| Déplacer les tuiles | `← ↑ ↓ →` | Glisser dans la grille |
+| Annuler un coup | `Ctrl+Z` | Bouton ↩ Undo |
+| Rejouer un coup | `Ctrl+Y` | Bouton ↪ Redo |
+| Nouvelle partie | — | Bouton **Nouvelle partie** |
 | Sauvegarder | — | Bouton 💾 Sauver |
 | Charger | — | Bouton 📂 Charger |
+| Paramètres | — | Bouton ⚙️ |
 
 ---
 
-##  Concepts C++ illustrés
-
-| Concept | Où |
-|---------|----|
-| Encapsulation (`private` / `public`) | `Tile`, `Board`, `GameEngine` |
-| Constructeur de copie | `Board::Board(const Board&)` |
-| Opérateur d'affectation `operator=` | `Board` |
-| Liste d'initialisation | Tous les constructeurs |
-| Méthodes `const` | Getters de `Board`, `GameEngine` |
-| Patron de pile (LIFO) | `HistoryManager` avec `QStack<Board>` |
-| Méthodes statiques | `SaveManager::save()`, `::load()`, `::hasSave()` |
-| Signaux & slots Qt | `GameEngine` ↔ QML via `Q_PROPERTY` / `Q_INVOKABLE` |
-| Mesure du temps | `QElapsedTimer` + `QTimer` |
-| Sérialisation JSON | `QJsonDocument`, `QJsonObject`, `QJsonArray` |
-
----
-
-##  Format de sauvegarde (`save.json`)
+## Format de sauvegarde (`save.json`)
 
 ```json
 {
@@ -150,13 +135,21 @@ build\appJeu.exe        # Windows
 
 ---
 
-## 🧩 Pistes d'amélioration possibles
+## Concepts C++ illustrés
 
-- Scores persistants entre sessions (fichier JSON dédié)
-- Plusieurs slots de sauvegarde
-- Mode automatique (IA greedy ou expectimax)
-- Animations de glissement des tuiles
-- Son lors des fusions
+| Concept | Où |
+|---------|----|
+| Encapsulation (`private` / `public`) | `Tile`, `Board`, `GameEngine` |
+| Constructeur avec valeurs par défaut | `Tile(int=0, int=0, int=0)`, `Board(int=4)` |
+| Constructeur de recopie | `Board::Board(const Board&)` |
+| Opérateur d'affectation | `Board::operator=(const Board&)` |
+| Liste d'initialisation | Tous les constructeurs |
+| Méthodes `const` | Getters de `Board`, `GameEngine` |
+| Méthodes statiques | `SaveManager::save()`, `::load()`, `::hasSave()` |
+| Patron de pile LIFO | `HistoryManager` avec `QStack<Board>` |
+| Signaux & slots Qt | `GameEngine` ↔ QML via `Q_PROPERTY` / `Q_INVOKABLE` |
+| Mesure du temps | `QElapsedTimer` + `QTimer` |
+| Sérialisation JSON | `QJsonDocument`, `QJsonObject`, `QJsonArray` |
 
 ---
 
