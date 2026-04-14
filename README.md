@@ -1,16 +1,13 @@
-#  Jeu 2048 — Qt 6 / QML / C++17
-
-> Réplique complète du jeu [2048](https://play2048.co/) développée en **C++17 avec Qt 6 et QML**,
-> dans le cadre du module **S8 PIG** à l'École Centrale de Lyon.
+# 🎮 Jeu 2048 — Qt 6 / QML / C++17
 
 ---
 
-##  Concepteurs
+## 👥 Concepteurs
 
 | Nom | Pseudo GitLab |
 |-----|--------------|
-| *Amal BOUBAKRI* | `aboubakr` |
-| *Maria CHAHBOUNE* | `mchahbou` |
+| *Amal BOUBAKRI * | `aboubakr` |
+| *Maria Chahboune * | `mchahbou` |
 
 Encadrant : **Stéphane Derrode** 
 
@@ -38,11 +35,9 @@ Encadrant : **Stéphane Derrode**
 ![Thème Nuit](screenshots/theme_nuit.png)
 *Le même damier avec le thème "Nuit" activé*
 
-> 📁 **Comment ajouter les captures** : créer un dossier `screenshots/` à la racine du dépôt, y placer les fichiers PNG avec les noms exacts ci-dessus, puis `git add screenshots/ && git commit -m "ajout captures d'écran"`
-
 ---
 
-## ✅ Fonctionnalités implémentées
+##  Fonctionnalités implémentées
 
 ### Jeu de base
 - Damier **4×4** (extensible 5×5, 6×6, …) avec déplacements par les **4 flèches directionnelles**
@@ -85,7 +80,7 @@ Encadrant : **Stéphane Derrode**
 
 ---
 
-## 🏗️ Architecture du projet
+##  Architecture du projet
 
 ```
 Jeu/
@@ -104,25 +99,84 @@ Jeu/
 
 ### Diagramme de classes
 
-```
-QObject
-  └── GameEngine ──── Board           (composition)
-                  ├── HistoryManager  (composition)
-                  │       ├── QStack<Board>  (undoStack)
-                  │       └── QStack<Board>  (redoStack)
-                  ├── QElapsedTimer   (chronomètre)
-                  └── QTimer          (tick toutes les secondes)
+```mermaid
+classDiagram
+    direction TB
 
-Board ──── QVector<QVector<int>>      (grille N×N)
-       └── mergeLine()                (fusion d'une ligne)
+    class QObject {
+        <<Qt>>
+    }
 
-SaveManager   (méthodes statiques : save / load / hasSave)
-Tile          (classe simple, indépendante de Board)
+    class GameEngine {
+        -Board m_board
+        -HistoryManager m_history
+        -int m_best
+        -int m_moveCount
+        -QElapsedTimer m_elapsedTimer
+        -QTimer m_clockTimer
+        +move(direction: QString)
+        +newGame()
+        +undo()
+        +redo()
+        +saveGame()
+        +loadGame()
+        +getGrid() QVariantList
+        +setBoardSize(size: int)
+    }
+
+    class Board {
+        -int m_size
+        -int m_score
+        -QVector~QVector~int~~ m_grid
+        +moveLeft()
+        +moveRight()
+        +moveUp()
+        +moveDown()
+        +spawnTile()
+        +canMove() bool
+        +hasWon() bool
+        +isFull() bool
+        -mergeLine(line) bool
+    }
+
+    class HistoryManager {
+        -QStack~Board~ m_undoStack
+        -QStack~Board~ m_redoStack
+        +save(board: Board)
+        +undo(current: Board) Board
+        +redo(current: Board) Board
+        +canUndo() bool
+        +canRedo() bool
+        +clear()
+    }
+
+    class SaveManager {
+        <<static>>
+        +save(board: Board, path: QString)$
+        +load(board: Board, path: QString)$
+        +hasSave(path: QString) bool$
+    }
+
+    class Tile {
+        -int m_value
+        -int m_row
+        -int m_col
+        +getValue() int
+        +getRow() int
+        +getCol() int
+    }
+
+    QObject <|-- GameEngine : hérite
+    GameEngine *-- Board : composition
+    GameEngine *-- HistoryManager : composition
+    GameEngine ..> SaveManager : utilise
+    HistoryManager o-- Board : stocke (pile)
+    Board ..> Tile : utilise
 ```
 
 ---
 
-## ⚙️ Compilation et lancement
+## ️ Compilation et lancement
 
 ### Prérequis
 - **Qt 6.8+** avec les modules `Quick` et `Core`
@@ -145,7 +199,7 @@ build\appJeu.exe      # Windows
 
 ---
 
-## 🕹️ Contrôles
+##  Contrôles
 
 | Action | Clavier | Souris |
 |--------|---------|--------|
@@ -159,7 +213,7 @@ build\appJeu.exe      # Windows
 
 ---
 
-## 💾 Format de sauvegarde (`save.json`)
+##  Format de sauvegarde (`save.json`)
 
 ```json
 {
@@ -177,7 +231,7 @@ build\appJeu.exe      # Windows
 
 ---
 
-## 🧠 Concepts C++ illustrés
+##  Concepts C++ illustrés
 
 | Concept C++ | Où dans le code |
 |-------------|----------------|
@@ -196,7 +250,7 @@ build\appJeu.exe      # Windows
 
 ---
 
-## 🐛 Problèmes rencontrés & solutions
+##  Problèmes rencontrés & solutions
 
 - **Spawn systématique même sans changement de plateau** : lorsque toutes les tuiles sont déjà calées dans la direction choisie, la grille ne change pas mais un spawn était tout de même déclenché. Résolu en faisant retourner un `bool` à `mergeLine()` pour conditionner le spawn.
 - **Synchronisation score / undo** : à chaque undo, le score doit être restauré depuis l'état sauvegardé dans la pile, pas décrémenté manuellement. L'état `Board` encapsule le score pour éviter toute désynchronisation.
@@ -204,22 +258,5 @@ build\appJeu.exe      # Windows
 
 ---
 
-## 📊 État de finalisation
-
-| Fonctionnalité | État |
-|----------------|------|
-| Jeu de base (déplacements, fusion, spawn) | ✅ Complet |
-| Game Over / Victoire | ✅ Complet |
-| Score & meilleur score | ✅ Complet |
-| Undo / Redo illimité | ✅ Complet |
-| Sauvegarde JSON sur disque | ✅ Complet |
-| Changement de taille de damier | ✅ Complet (4×4, 5×5, 6×6) |
-| Changement de police | ✅ Complet |
-| Thèmes de couleur | ✅ Complet (4 thèmes) |
-| Chronomètre & compteur de coups | ✅ Complet |
-| Swipe souris | ✅ Complet |
-| Animations (score, hover) | ✅ Complet |
-
----
 
 *Projet réalisé dans le cadre du module **S8 PIG** — École Centrale de Lyon — 2025/2026*
