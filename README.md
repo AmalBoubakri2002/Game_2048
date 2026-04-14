@@ -1,23 +1,60 @@
-# 🎮 Jeu 2048 — Qt / QML / C++
+#  Jeu 2048 — Qt 6 / QML / C++17
 
-Réplique complète du jeu [2048](https://play2048.co/) développée en **C++17 avec Qt 6 et QML**.  
-Le joueur combine des tuiles numérotées sur un damier pour atteindre la tuile **2048**.
+> Réplique complète du jeu [2048](https://play2048.co/) développée en **C++17 avec Qt 6 et QML**,
+> dans le cadre du module **S8 PIG** à l'École Centrale de Lyon.
 
 ---
 
-## Fonctionnalités implémentées
+##  Concepteurs
+
+| Nom | Pseudo GitLab |
+|-----|--------------|
+| *Amal BOUBAKRI* | `aboubakr` |
+| *Maria CHAHBOUNE* | `mchahbou` |
+
+Encadrant : **Stéphane Derrode** 
+
+---
+
+##  Captures d'écran
+
+### Partie en cours
+![Partie en cours](screenshots/gameplay.png)
+*Damier 4×4 en cours de partie — score et meilleur score affichés en haut, tuiles colorées selon leur valeur*
+
+### Game Over
+![Game Over](screenshots/gameover.png)
+*Overlay Game Over affiché lorsque la grille est pleine et qu'aucun déplacement n'est possible — score final, nombre de coups et temps écoulé visibles*
+
+### Victoire — tuile 2048 atteinte
+![Victoire](screenshots/victory.png)
+*Overlay Victoire affiché dès qu'une tuile atteint 2048 — la partie peut être continuée*
+
+### Panneau Paramètres ⚙️
+![Paramètres](screenshots/settings.png)
+*Panneau overlay permettant de changer la taille du damier (4×4, 5×5, 6×6), la police des chiffres et le thème de couleur*
+
+### Thème alternatif
+![Thème Nuit](screenshots/theme_nuit.png)
+*Le même damier avec le thème "Nuit" activé*
+
+> 📁 **Comment ajouter les captures** : créer un dossier `screenshots/` à la racine du dépôt, y placer les fichiers PNG avec les noms exacts ci-dessus, puis `git add screenshots/ && git commit -m "ajout captures d'écran"`
+
+---
+
+## ✅ Fonctionnalités implémentées
 
 ### Jeu de base
-- Damier **4×4** (extensible 5×5, 6×6) avec déplacements par les **4 flèches directionnelles**
-- **Fusion** des tuiles de même valeur (2+2=4, 4+4=8, …)
-- Apparition d'une nouvelle tuile (**2** à 90 %, **4** à 10 %) uniquement si la grille a changé
+- Damier **4×4** (extensible 5×5, 6×6, …) avec déplacements par les **4 flèches directionnelles**
+- **Fusion** des tuiles de même valeur : 2+2=4, 4+4=8, …
+- Apparition d'une nouvelle tuile (**2** à 90 %, **4** à 10 %) après chaque coup valide
 - Détection automatique de **Game Over** (grille pleine sans fusion possible)
-- Détection de **victoire** (atteindre 2048)
+- Détection de **victoire** (atteindre la tuile 2048)
 - **Score** courant et **meilleur score** de la session
 
-### Historique — Undo / Redo
-- **Annulation illimitée** des coups (`↩ Undo` ou `Ctrl+Z`)
-- **Rejeu** des coups annulés (`↪ Redo` ou `Ctrl+Y`)
+### Extension — Historique (Undo / Redo)
+- **Annulation illimitée** des coups (`Ctrl+Z` ou bouton ↩ Undo)
+- **Rejeu** des coups annulés (`Ctrl+Y` ou bouton ↪ Redo)
 - Tout nouveau coup après un undo efface le futur (comportement standard)
 - Le score est synchronisé avec l'état de la grille à chaque undo/redo
 
@@ -30,30 +67,30 @@ Le joueur combine des tuiles numérotées sur un damier pour atteindre la tuile 
 ### Personnalisation (panneau ⚙️)
 | Option | Valeurs disponibles |
 |--------|-------------------|
-| **Taille du damier** | 4×4, 5×5, 6×6 |
-| **Police des chiffres** | Arial, Georgia, Courier New, Verdana, Impact |
-| **Thème de couleurs** | Classique, Océan, Forêt, Nuit |
+| **Taille du damier** | 4×4 · 5×5 · 6×6 |
+| **Police des chiffres** | Arial · Georgia · Courier New · Verdana · Impact |
+| **Thème de couleurs** | Classique · Océan · Forêt · Nuit |
 
 ### Statistiques en temps réel
 - **Compteur de coups** joués dans la partie en cours
 - **Chronomètre** affiché en `mm:ss`, s'arrête automatiquement en fin de partie
-- Les stats sont affichées sous la grille et dans les overlays Game Over / Victoire
+- Statistiques affichées sous la grille et dans les overlays Game Over / Victoire
 
-### UX
+### UX & Ergonomie
 - **Swipe souris** dans la grille (glissé ≥ 30 px)
 - **Raccourcis clavier** `Ctrl+Z` / `Ctrl+Y` affichés dans l'interface
 - Boutons avec effet **hover** animé
 - Animation du **score** qui grossit à chaque point gagné
-- Panneau paramètres **overlay** qui se ferme en cliquant en dehors
+- Panneau paramètres en **overlay** se fermant en cliquant en dehors
 
 ---
 
-## Architecture du projet
+## 🏗️ Architecture du projet
 
 ```
 Jeu/
 ├── main.cpp                — Point d'entrée, exposition de GameEngine à QML
-├── Main.qml                — Interface graphique (QML)
+├── Main.qml                — Interface graphique complète (QML)
 │
 ├── Tile.h / Tile.cpp       — Classe représentant une tuile (valeur, position)
 ├── Board.h / Board.cpp     — Damier : logique de déplacement, fusion, spawn
@@ -71,26 +108,28 @@ Jeu/
 QObject
   └── GameEngine ──── Board           (composition)
                   ├── HistoryManager  (composition)
-                  │       └── QStack<Board>  (undo + redo)
+                  │       ├── QStack<Board>  (undoStack)
+                  │       └── QStack<Board>  (redoStack)
                   ├── QElapsedTimer   (chronomètre)
                   └── QTimer          (tick toutes les secondes)
 
 Board ──── QVector<QVector<int>>      (grille N×N)
+       └── mergeLine()                (fusion d'une ligne)
 
 SaveManager   (méthodes statiques : save / load / hasSave)
-Tile          (classe simple, indépendante)
+Tile          (classe simple, indépendante de Board)
 ```
 
 ---
 
-## Compilation et lancement
+## ⚙️ Compilation et lancement
 
 ### Prérequis
 - **Qt 6.8+** avec les modules `Quick` et `Core`
 - **CMake 3.16+**
 - Compilateur C++17 (GCC, Clang ou MSVC)
 
-### Avec Qt Creator
+### Avec Qt Creator (recommandé)
 1. Ouvrir `CMakeLists.txt` dans Qt Creator
 2. **Build → Build All** (`Ctrl+B`)
 3. **Run** (`Ctrl+R`)
@@ -99,19 +138,20 @@ Tile          (classe simple, indépendante)
 ```bash
 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
+
 ./build/appJeu        # Linux / macOS
 build\appJeu.exe      # Windows
 ```
 
 ---
 
-## Contrôles
+## 🕹️ Contrôles
 
 | Action | Clavier | Souris |
 |--------|---------|--------|
-| Déplacer les tuiles | `← ↑ ↓ →` | Glisser dans la grille |
+| Déplacer les tuiles | `← ↑ ↓ →` | Glisser dans la grille (≥ 30 px) |
 | Annuler un coup | `Ctrl+Z` | Bouton ↩ Undo |
-| Rejouer un coup | `Ctrl+Y` | Bouton ↪ Redo |
+| Rejouer un coup annulé | `Ctrl+Y` | Bouton ↪ Redo |
 | Nouvelle partie | — | Bouton **Nouvelle partie** |
 | Sauvegarder | — | Bouton 💾 Sauver |
 | Charger | — | Bouton 📂 Charger |
@@ -119,38 +159,67 @@ build\appJeu.exe      # Windows
 
 ---
 
-## Format de sauvegarde (`save.json`)
+## 💾 Format de sauvegarde (`save.json`)
 
 ```json
 {
-    "grid": [0, 0, 2, 0, 0, 4, 0, 0, 0, 0, 8, 0, 2, 0, 0, 0],
+    "grid":  [0, 0, 2, 0, 0, 4, 0, 0, 0, 0, 8, 0, 2, 0, 0, 0],
     "score": 16,
-    "size": 4
+    "size":  4
 }
 ```
 
-- `grid` : tableau à plat de `size × size` entiers (ligne par ligne)
-- `score` : score au moment de la sauvegarde
-- `size` : taille du damier (4, 5 ou 6)
+| Champ | Description |
+|-------|-------------|
+| `grid` | Tableau plat de `size × size` entiers, ligne par ligne |
+| `score` | Score au moment de la sauvegarde |
+| `size` | Taille du damier (4, 5 ou 6) |
 
 ---
 
-## Concepts C++ illustrés
+## 🧠 Concepts C++ illustrés
 
-| Concept | Où |
-|---------|----|
+| Concept C++ | Où dans le code |
+|-------------|----------------|
 | Encapsulation (`private` / `public`) | `Tile`, `Board`, `GameEngine` |
 | Constructeur avec valeurs par défaut | `Tile(int=0, int=0, int=0)`, `Board(int=4)` |
 | Constructeur de recopie | `Board::Board(const Board&)` |
 | Opérateur d'affectation | `Board::operator=(const Board&)` |
-| Liste d'initialisation | Tous les constructeurs |
+| Listes d'initialisation | Tous les constructeurs |
 | Méthodes `const` | Getters de `Board`, `GameEngine` |
 | Méthodes statiques | `SaveManager::save()`, `::load()`, `::hasSave()` |
-| Patron de pile LIFO | `HistoryManager` avec `QStack<Board>` |
+| Patron de pile LIFO (double) | `HistoryManager` avec deux `QStack<Board>` |
 | Signaux & slots Qt | `GameEngine` ↔ QML via `Q_PROPERTY` / `Q_INVOKABLE` |
-| Mesure du temps | `QElapsedTimer` + `QTimer` |
+| Mesure du temps | `QElapsedTimer` + `QTimer` (tick 1 s) |
 | Sérialisation JSON | `QJsonDocument`, `QJsonObject`, `QJsonArray` |
+| Conteneurs Qt | `QVector`, `QStack`, `QVariantList` |
 
 ---
 
-*Projet réalisé dans le cadre du module S8 PIG — École Centrale de Lyon*
+## 🐛 Problèmes rencontrés & solutions
+
+- **Spawn systématique même sans changement de plateau** : lorsque toutes les tuiles sont déjà calées dans la direction choisie, la grille ne change pas mais un spawn était tout de même déclenché. Résolu en faisant retourner un `bool` à `mergeLine()` pour conditionner le spawn.
+- **Synchronisation score / undo** : à chaque undo, le score doit être restauré depuis l'état sauvegardé dans la pile, pas décrémenté manuellement. L'état `Board` encapsule le score pour éviter toute désynchronisation.
+- **Chemin de sauvegarde cross-platform** : `save.json` est placé dans le répertoire courant, ce qui peut varier selon l'OS. À terme, `QStandardPaths::AppDataLocation` serait plus robuste.
+
+---
+
+## 📊 État de finalisation
+
+| Fonctionnalité | État |
+|----------------|------|
+| Jeu de base (déplacements, fusion, spawn) | ✅ Complet |
+| Game Over / Victoire | ✅ Complet |
+| Score & meilleur score | ✅ Complet |
+| Undo / Redo illimité | ✅ Complet |
+| Sauvegarde JSON sur disque | ✅ Complet |
+| Changement de taille de damier | ✅ Complet (4×4, 5×5, 6×6) |
+| Changement de police | ✅ Complet |
+| Thèmes de couleur | ✅ Complet (4 thèmes) |
+| Chronomètre & compteur de coups | ✅ Complet |
+| Swipe souris | ✅ Complet |
+| Animations (score, hover) | ✅ Complet |
+
+---
+
+*Projet réalisé dans le cadre du module **S8 PIG** — École Centrale de Lyon — 2025/2026*

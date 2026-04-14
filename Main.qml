@@ -49,7 +49,6 @@ Window {
         anchors { fill: parent; margins: 18 }
         spacing: 10
 
-        // ── 1. HEADER ────────────────────────────────────────────────
         RowLayout {
             Layout.fillWidth: true
             spacing: 10
@@ -93,7 +92,6 @@ Window {
                 }
             }
 
-            // Bouton engrenage
             Rectangle {
                 width: 44; height: 54; radius: 8
                 color: maGear.containsMouse ? Qt.darker(themes[currentTheme].windowBg, 1.05) : "transparent"
@@ -106,7 +104,6 @@ Window {
             }
         }
 
-        // ── 2. BOUTONS : Nouvelle partie + Sauver + Charger ─────────
         RowLayout {
             Layout.fillWidth: true
             spacing: 8
@@ -155,7 +152,6 @@ Window {
             }
         }
 
-        // ── 3. BOUTONS : Undo + Redo ─────────────────────────────────
         RowLayout {
             Layout.fillWidth: true
             spacing: 8
@@ -195,7 +191,6 @@ Window {
             }
         }
 
-        // ── 4. GRILLE ─────────────────────────────────────────────────
         Rectangle {
             id: gridContainer
             Layout.fillWidth: true
@@ -328,7 +323,6 @@ Window {
             }
         }
 
-        // ── 5. SOUS LA GRILLE : chrono + coups ───────────────────────
         RowLayout {
             Layout.fillWidth: true
 
@@ -354,11 +348,7 @@ Window {
             }
         }
 
-    } // ColumnLayout
-
-    // ════════════════════════════════════════════════════════════════════
-    // PANNEAU PARAMETRES (overlay)
-    // ════════════════════════════════════════════════════════════════════
+    }
     Rectangle {
         id: settingsPanel
         visible: false
@@ -381,7 +371,6 @@ Window {
             anchors { top: parent.top; left: parent.left; right: parent.right; margins: 14 }
             spacing: 12
 
-            // Titre + fermer
             RowLayout {
                 Layout.fillWidth: true
                 Text { text: "Parametres"; font.pixelSize: 16; font.bold: true; color: labelColor }
@@ -394,7 +383,6 @@ Window {
 
             Rectangle { Layout.fillWidth: true; height: 1; color: subColor; opacity: 0.4 }
 
-            // Taille
             Text { text: "Taille :"; font.pixelSize: 12; font.bold: true; color: labelColor }
             RowLayout {
                 spacing: 8
@@ -419,7 +407,6 @@ Window {
 
             Rectangle { Layout.fillWidth: true; height: 1; color: subColor; opacity: 0.4 }
 
-            // Police
             Text { text: "Police :"; font.pixelSize: 12; font.bold: true; color: labelColor }
             Flow {
                 Layout.fillWidth: true
@@ -445,7 +432,6 @@ Window {
 
             Rectangle { Layout.fillWidth: true; height: 1; color: subColor; opacity: 0.4 }
 
-            // Theme
             Text { text: "Theme :"; font.pixelSize: 12; font.bold: true; color: labelColor }
             Flow {
                 Layout.fillWidth: true
@@ -481,7 +467,6 @@ Window {
         }
     }
 
-    // Clic en dehors ferme le panneau
     MouseArea {
         anchors.fill: parent
         z: 99
@@ -489,9 +474,6 @@ Window {
         onClicked: settingsPanel.visible = false
     }
 
-    // ════════════════════════════════════════════════════════════════════
-    // CLAVIER
-    // ════════════════════════════════════════════════════════════════════
     Item {
         id: keyHandler; anchors.fill: parent; focus: true
         Keys.onPressed: function(event) {
