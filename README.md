@@ -13,30 +13,6 @@ Encadrant : **Stéphane Derrode**
 
 ---
 
-##  Captures d'écran
-
-### Partie en cours
-![Partie en cours](screenshots/gameplay.png)
-*Damier 4×4 en cours de partie — score et meilleur score affichés en haut, tuiles colorées selon leur valeur*
-
-### Game Over
-![Game Over](screenshots/gameover.png)
-*Overlay Game Over affiché lorsque la grille est pleine et qu'aucun déplacement n'est possible — score final, nombre de coups et temps écoulé visibles*
-
-### Victoire — tuile 2048 atteinte
-![Victoire](screenshots/victory.png)
-*Overlay Victoire affiché dès qu'une tuile atteint 2048 — la partie peut être continuée*
-
-### Panneau Paramètres ⚙️
-![Paramètres](screenshots/settings.png)
-*Panneau overlay permettant de changer la taille du damier (4×4, 5×5, 6×6), la police des chiffres et le thème de couleur*
-
-### Thème alternatif
-![Thème Nuit](screenshots/theme_nuit.png)
-*Le même damier avec le thème "Nuit" activé*
-
----
-
 ##  Fonctionnalités implémentées
 
 ### Jeu de base
@@ -247,6 +223,26 @@ build\appJeu.exe      # Windows
 | Mesure du temps | `QElapsedTimer` + `QTimer` (tick 1 s) |
 | Sérialisation JSON | `QJsonDocument`, `QJsonObject`, `QJsonArray` |
 | Conteneurs Qt | `QVector`, `QStack`, `QVariantList` |
+
+---
+
+##  Captures d'écran
+
+### Partie en cours
+![Partie en cours](screenshots/gameplay.png)
+*Damier 4×4 en cours de partie — score et meilleur score affichés en haut, tuiles colorées selon leur valeur*
+
+### Game Over
+![Game Over](screenshots/gameover.png)
+*Overlay Game Over affiché lorsque la grille est pleine et qu'aucun déplacement n'est possible — score final, nombre de coups et temps écoulé visibles*
+
+### Panneau Paramètres ⚙️
+![Paramètres](screenshots/settings.png)
+*Panneau overlay permettant de changer la taille du damier (4×4, 5×5, 6×6), la police des chiffres et le thème de couleur*
+
+### Thème alternatif
+![Thème Nuit](screenshots/theme_nuit.png)
+*Le même damier avec le thème "Nuit" activé*
 
 ---
 
